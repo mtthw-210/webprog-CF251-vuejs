@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+  <meta charset="UTF-8">
   <title>My first Vue page</title>
   <style>
     #app > div {
@@ -13,7 +14,7 @@
     }
 
     figure {
-      width: 80px;
+      width: 90px;
       padding: 10px;
       margin: 10px;
       background-color: lightskyblue;
@@ -22,110 +23,60 @@
 
     figcaption {
       text-align: center;
+      margin-top: 6px;
     }
-    
+
     img {
       width: 100%;
+      height: 60px;
+      object-fit: contain;
+      display: block;
     }
   </style>
 </head>
 <body>
 
-<h1>Example 'v-for' to create images and text</h1>
-<p>The 'v-for' directive is used to create images and text based on the 'manyFoods' array in the Vue instance.</p>
+  <h1>Example 'v-for' to create images and text</h1>
+  <p>The 'v-for' directive is used to create images and text based on the 'manyFoods' array in the Vue instance.</p>
 
-<div id="app">
-  <div>
-    <figure v-for="x in manyFoods">
-      <img v-bind:src="x.url">
-      <figcaption>{{ x.name }}</figcaption>
-    </figure>
-  </div>
-  
-
-</div>
-
-<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
-
-<script>
-  const app = Vue.createApp({
-   data() {
-    return {
-      manyFoods: [
-        {name: 'Burrito', url: 'img_burrito.svg'},
-        {name: 'Salad', url: 'img_salad.svg'},
-        {name: 'Cake', url: 'img_cake.svg'},
-        {name: 'Soup', url: 'img_soup.svg'},
-        {name: 'Fish', url: 'img_fish.svg'},
-        {name: 'Pizza', url: 'img_pizza.svg'},
-        {name: 'Rice', url: 'img_rice.svg'}
-      ]
-    }
-   }
-  })
-  
-  app.mount('#app')
-
-</script>
-
-</body>
-</html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="css/flexbox.css?version=0.1">
-  <title>Personal Profile - Julius Matthew Sangalang</title>
-</head>
-<body>
-
-  <header class="header">
-    <h1>Personal Profile Web Page</h1>
-    <p>Julius Matthew Sangalang</p>
-  </header>
-
-  <div class="container">
-    <div class="card">
-      <h2>About Me</h2>
-      <p><strong>Name:</strong> Julius Matthew Sangalang</p>
-      <p><strong>Age:</strong> 23</p>
-      <p><strong>Email:</strong> jmsangalang@student.apc.edu.ph</p>
-    </div>
-
-    <div class="card">
-      <h2>Education &amp; Achievements</h2>
-      <p><strong>Course:</strong> BS in Computer Science (In Progress)</p>
-    </div>
-
-    <div class="card">
-      <h2>IT Experience</h2>
-      <ul>
-        <li>Database Management and Design (MySQL)</li>
-        <li>Software Development (Python)</li>
-        <li>Network Topology Modeling (Cisco Packet Tracer)</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>Hobbies &amp; Interests</h2>
-      <ul>
-        <li>Building PC rigs and assembling hardware</li>
-        <li>Playing video games (RPGs, tactical shooters)</li>
-        <li>Reading manga</li>
-        <li>Playing Badminton</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>Goals In Life / Dream</h2>
-      <p>To continuously expand my IT expertise, build innovative software, and develop my technical career.</p>
-    </div>
-
-    <div class="card gallery-card">
-      <h2>Picture Gallery</h2>
-      <img src="https://moewalls.com/wp-content/uploads/2026/08/final-fantasy-vii-main-menu-theme-buster-sword-thumb-728x410.jpg" alt="Final Fantasy VII Buster Sword">
+  <div id="app">
+    <div>
+      <figure v-for="item in manyFoods" :key="item.name">
+        <img :src="item.url" :alt="item.name">
+        <figcaption>{{ item.name }}</figcaption>
+      </figure>
     </div>
   </div>
+
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <script>
+    const makeSvg = (label, bg) =>
+      `data:image/svg+xml;utf8,` +
+      encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="80">` +
+        `<rect width="100%" height="100%" rx="10" fill="${bg}"/>` +
+        `<text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#111">${label}</text>` +
+        `</svg>`
+      );
+
+    const app = Vue.createApp({
+      data() {
+        return {
+          manyFoods: [
+            { name: 'Burrito', url: makeSvg('Burrito', '#fde68a') },
+            { name: 'Salad', url: makeSvg('Salad', '#bbf7d0') },
+            { name: 'Cake', url: makeSvg('Cake', '#fbcfe8') },
+            { name: 'Soup', url: makeSvg('Soup', '#fed7aa') },
+            { name: 'Fish', url: makeSvg('Fish', '#bae6fd') },
+            { name: 'Pizza', url: makeSvg('Pizza', '#fecaca') },
+            { name: 'Rice', url: makeSvg('Rice', '#f3f4f6') }
+          ]
+        };
+      }
+    });
+
+    app.mount('#app');
+  </script>
 
 </body>
 </html>
